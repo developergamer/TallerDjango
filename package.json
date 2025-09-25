@@ -1,0 +1,29 @@
+{
+  "name": "taller_formularios_tunombre",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "npx @tailwindcss/cli -i ./static/src/input.css -o ./static/src/output.css --watch",
+    "build": "npx @tailwindcss/cli -i ./static/src/input.css -o ./static/src/output.css",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/developergamer/TallerDjango.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/developergamer/TallerDjango/issues"
+  },
+  "homepage": "https://github.com/developergamer/TallerDjango#readme",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.13",
+    "tailwindcss": "^4.1.13"
+  },
+  "dependencies": {
+    "flowbite": "^3.1.2"
+  }
+}

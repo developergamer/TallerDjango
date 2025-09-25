@@ -1,0 +1,58 @@
+{% load compress %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django + Tailwind CSS + Flowbite</title>
+
+    {% compress css %}
+    <link rel="stylesheet" href="{% static 'src/output.css' %}">
+    {% endcompress %}
+</head>
+
+<body class="bg-green-50">
+
+    <!-- Navbar -->
+    <nav class="bg-green-50 border-gray-200 px-2 sm:px-4 py-2.5 shadow dark:bg-gray-800">
+        <div class="container flex flex-wrap items-center justify-between mx-auto">
+          <a href="/" class="flex items-center"> <!-- 👈 corregido -->
+              <img src="https://flowbite.s3.amazonaws.com/logo.svg" class="h-6 mr-3 sm:h-9" alt="Flowbite Logo" />
+              <span class="self-center text-xl font-semibold whitespace-nowrap dark:text-white">Flowbite Django</span>
+          </a>
+          <button data-collapse-toggle="mobile-menu" type="button"
+            class="inline-flex items-center p-2 ml-3 text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+            aria-controls="mobile-menu" aria-expanded="false">
+            <span class="sr-only">Open main menu</span>
+            <!-- Icono hamburguesa -->
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd"
+                d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
+                clip-rule="evenodd"></path>
+            </svg>
+          </button>
+          <div class="hidden w-full md:block md:w-auto" id="mobile-menu">
+            <ul class="flex flex-col mt-4 md:flex-row md:space-x-8 md:mt-0 md:text-sm md:font-medium">
+              <li><a href="/" class="block py-2 px-3 text-green-700 md:p-0">Home</a></li>
+              <li><a href="#" class="block py-2 px-3 text-gray-700 hover:text-green-700 md:p-0">About</a></li>
+              <li><a href="#" class="block py-2 px-3 text-gray-700 hover:text-green-700 md:p-0">Services</a></li>
+              <li><a href="#" class="block py-2 px-3 text-gray-700 hover:text-green-700 md:p-0">Pricing</a></li>
+              <li><a href="#" class="block py-2 px-3 text-gray-700 hover:text-green-700 md:p-0">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+    </nav>
+    <!-- Fin Navbar -->
+
+    <div class="container mx-auto mt-4">
+        {% block content %}
+        {% endblock content %}
+    </div>
+
+    <!-- JS de Flowbite -->
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+</body>
+</html>
