@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Registro de Asistencia{% endblock %}
+
+{% block content %}
+<h2 class="text-2xl font-bold mb-6">Registro de Asistencia</h2>
+
+<form method="post" class="space-y-4">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+        Guardar
+    </button>
+</form>
+{% endblock %}
